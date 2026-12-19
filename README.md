@@ -1,73 +1,109 @@
-\# Portfólio de Leonardo da Silva Alves Este é o portfólio de \*\*Leonardo da Silva Alves\*\*, estudante de \*\*Ciência da Computação\*\*. Aqui você pode explorar meus projetos e habilidades em desenvolvimento web e programação. ## Sobre Mim
+# Portfólio — Leonardo Silva Alves
 
-Sou um estudante dedicado à área de **Tecnologia da Informação**. Além de minhas competências em **atendimento ao público** e **gestão administrativa**, venho aprimorando minhas habilidades em programação, como **Python**, **JavaScript**, **HTML**, **CSS** e **SQL**. Meu objetivo é sempre aprender, aplicar e expandir meus conhecimentos em novos projetos desafiadores.
+Site estático de portfólio profissional, em português (pt-BR), construído com
+HTML, CSS e JavaScript puros. **Sem backend, sem build, sem dependências
+externas em runtime, sem rastreadores.**
 
-\## Funcionalidades do Portfólio
+> **Status: fase 2 (conteúdo validado) + inovações visuais.** Todo o conteúdo
+> dos textos, competências e projetos vem do `conteudo.md` e da `pesquisa.md`,
+> e está centralizado em `js/data.js` (`meta.provisorio = false`). Apresenta
+> foto real do titular, animações de entrada ao rolar, hover nos cards de
+> projetos e botão "voltar ao topo".
 
-*   **Apresentação Profissional**: Seção com informações sobre mim e minhas experiências.
-*   **Projetos Interativos**: Projetos desenvolvidos utilizando tecnologias como **HTML**, **CSS**, **JavaScript**, e APIs.
-*   **Gráficos e Visualizações**: Demonstração interativa das minhas habilidades através de gráficos e outras ferramentas visuais.
-*   **Links Sociais**: Acesso rápido ao meu [LinkedIn](https://www.linkedin.com/in/leonardo-da-silva-alves-50450322a/) e [GitHub](https://github.com/LeonardoSilvaAlves).
+## Como visualizar
 
-\## Tecnologias Utilizadas
+Não há etapa de instalação nem de build.
 
-*   **HTML5**
-*   **CSS3**
-*   **JavaScript (ES6+)**
-*   **Python**
-*   **SQL**
-*   **GitHub**
-*   **Chart.js** (para gráficos)
+1. Abra `index.html` diretamente no navegador (duplo clique), **ou**
+2. Sirva a pasta com um servidor estático qualquer, por exemplo:
 
-\## Como Rodar o Projeto
+   ```bash
+   cd projetos/portfolio
+   python -m http.server 8000
+   # depois acesse http://localhost:8000
+   ```
 
-1\. Clone o repositório:
-   git clone https://github.com/LeonardoSilvaAlves/portifolio.git
+## Estrutura de arquivos
 
-2. Abra o arquivo `index.html` em seu navegador para visualizar o portfólio.
+```
+projetos/portfolio/
+├── index.html      # Estrutura semântica: apresentação, sobre, competências,
+│                   # projetos, contato/GitHub + fallback <noscript>
+├── css/
+│   └── style.css   # Design responsivo, tema claro/escuro automático,
+│                   # foco visível, contraste AA, prefers-reduced-motion,
+│                   # animações de entrada, hover nos cards e botão topo
+├── img/
+│   └── leonardo-silva-alves.jpg  # Foto real do titular (substitui o avatar
+│                                 # inicial decorativo da fase 1)
+├── js/
+│   ├── data.js     # FONTE ÚNICA DE CONTEÚDO (validado na fase 2;
+│   │               # meta.provisorio = false).
+│   └── main.js     # Renderização a partir de data.js, menu móvel
+│                   # acessível, seção ativa na navegação, rolagem suave,
+│                   # animação de entrada das seções e botão "voltar ao topo"
+└── README.md
+```
 
-\## Como Contribuir
+## Seções
 
-1\. Fork este repositório.
-2. Crie uma branch para a sua feature:
-   git checkout -b minha-nova-feature
+- **Início / apresentação:** nome, título profissional, resumo, **foto real do
+  titular** e chamadas para GitHub e projetos. (Antes da fase 2, a foto era uma
+  inicial decorativa; agora usa `img/leonardo-silva-alves.jpg` com texto
+  alternativo descritivo.)
+- **Sobre:** parágrafos provisórios; biografia real entra na fase 2.
+- **Competências:** grade de cards provisórios; na fase 2, somente itens com
+  evidência nos repositórios públicos.
+- **Projetos em destaque:** cards provisórios; na fase 2, projetos reais com
+  descrição, tecnologias e links verificados para os repositórios.
+- **Contato:** chamada para o GitHub. E-mail **intencionalmente ausente** —
+  só será incluído se estiver publicamente disponível e verificado.
 
-3. Faça as modificações e faça commit:
-   git commit -m "Adicionando nova funcionalidade"
+## Substituição do conteúdo na fase 2
 
-4. Envie para o repositório remoto:
-   git push origin minha-nova-feature
+1. Editar apenas `js/data.js`, mantendo a mesma estrutura de campos.
+2. Usar os dados de `tarefas/portfolio-leonardo-20261218/pesquisa.md`
+   (fatos/fontes) e `tarefas/portfolio-leonardo-20261218/conteudo.md`
+   (textos editoriais).
+3. Após validar todo o conteúdo, definir `meta.provisorio = false` — isso
+   remove o aviso de versão preliminar e o selo "provisório".
+4. Preencher `contato.email` somente se o endereço for público e verificado.
 
-5. Abra um Pull Request.
+## Fontes
 
-\## Projetos ### 1. \*\*Conversor de Moedas com Gráfico\*\*
+- Nome e URL do GitHub: brief da tarefa
+  (`tarefas/portfolio-leonardo-20261218/brief.md`), com fonte principal
+  <https://github.com/LeonardoSilvaAlves>.
+- Demais conteúdos: **placeholders de estrutura**, aguardando a pesquisa
+  factual (Pedro) e o texto editorial (Maria).
 
-Este é um conversor de moedas que permite converter valores entre diferentes moedas e visualizar a variação dos últimos 7 dias em um gráfico interativo usando **Chart.js**.
+## Acessibilidade
 
-*   **Tecnologias Utilizadas**:
-    *   HTML5, CSS3, JavaScript
-    *   Chart.js
-    *   API ExchangeRate-API (para conversão de moedas)
-    *   API Frankfurter (para histórico de taxas de câmbio)
-*   **Funcionalidades**:
-    *   Conversão de moedas em tempo real
-    *   Exibição de gráfico com histórico dos últimos 7 dias
-    *   Interface responsiva e amigável
-*   **Link para Visualizar**: [Conversor de Moedas](https://leonardosilvaalves.github.io/conversor-moedas/)
+- HTML semântico (`header`, `nav`, `main`, `section`, `footer`) com regiões
+  rotuladas e link "Pular para o conteúdo principal".
+- Navegação completa por teclado, foco visível (`:focus-visible`), menu móvel
+  com `aria-expanded`/`aria-controls`, fechamento por `Escape` e retorno de
+  foco ao botão.
+- Seção ativa indicada na navegação com `aria-current`.
+- Contraste adequado nos temas claro e escuro (texto e botões ≥ 4,5:1).
+- `prefers-reduced-motion`: desativa rolagem suave, transições e animações.
+- Sem imagens externas; o avatar é decorativo (`aria-hidden`) com a inicial
+  do nome.
 
-\### 2. \*\*Movie Finder - Estilo Netflix\*\*
+## Funcionamento offline / sem API
 
-Aplicação web que permite aos usuários buscar e visualizar informações sobre filmes, com inspiração no design da Netflix. O projeto utiliza a **API do The Movie Database (TMDb)** para buscar filmes populares e exibir detalhes como sinopse, nota, data de lançamento, etc.
+O conteúdo é renderizado a partir de `js/data.js`, um arquivo local. **Nenhuma
+chamada à API do GitHub ou a qualquer serviço externo é feita em runtime**, de
+modo que o site funciona offline e permanece íntegro se a API do GitHub
+estiver indisponível (critério de aceite 8). Sem JavaScript, o `<noscript>`
+exibe nome e link do GitHub.
 
-*   **Tecnologias Utilizadas**:
-    *   HTML5, CSS3, JavaScript
-    *   API The Movie Database (TMDb)
-*   **Funcionalidades**:
-    *   Busca de filmes populares
-    *   Exibição de detalhes dos filmes (sinopse, nota, lançamento, etc.)
-    *   Interface estilo Netflix
-*   **Link para Visualizar**: [Movie Finder](https://leonardosilvaalves.github.io/MoviesFinder/)
+## Limitações conhecidas (fase 1)
 
-\## Licença
-
-Este projeto está licenciado sob a licença MIT - veja o arquivo `LICENSE` para detalhes.
+- Conteúdo provisório em todas as seções, exceto nome e URL do GitHub.
+- Sem conteúdo real de projetos ou competências até a entrega da pesquisa.
+- O conteúdo principal depende de JavaScript para ser renderizado (há
+  fallback mínimo em `<noscript>`).
+- Revisão independente (Roberto) e veredito em `revisao.md` ocorrem após a
+  integração da fase 2.
+- Não publicado: nenhum deploy ou repositório remoto foi criado.

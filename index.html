@@ -1,78 +1,122 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leonardo da Silva Alves - Portfólio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio profissional de Leonardo Silva Alves — conteúdo validado a partir de fontes públicas verificadas.">
+  <meta name="color-scheme" content="light dark">
+  <title>Leonardo Silva Alves — Portfólio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f4f8f'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <img src="https://media.licdn.com/dms/image/v2/D4D03AQHE83_3Us21Xg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1671601942964?e=1749081600&v=beta&t=NSIWCgjJqVjDeZ8b-oHWrIarZ8Pw3F3H8sb36MiAinY" alt="Leonardo da Silva Alves" class="profile-img">
-            <div class="header-text">
-                <h1>Leonardo da Silva Alves</h1>
-                <p>Estudante de Ciência da Computação | 20 anos</p>
-                <p class="description">Profissional com experiência em atendimento ao público e gestão administrativa, buscando aplicar e expandir conhecimentos em programação e tecnologia.</p>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/leonardo-da-silva-alves-50450322a/" target="_blank" class="social-icon linkedin">
-                        <img src="https://img.icons8.com/ios-filled/50/ffffff/linkedin.png" alt="LinkedIn">
-                    </a>
-                    <a href="https://github.com/LeonardoSilvaAlves" target="_blank" class="social-icon github">
-                        <img src="https://img.icons8.com/ios-filled/50/ffffff/github.png" alt="GitHub">
-                    </a>
-                </div>
-            </div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Aviso de fase 1: remover na fase 2, quando o conteúdo for validado. -->
+  <div class="aviso-fase" role="note" id="aviso-fase" hidden>
+    <p><strong>Versão preliminar (fase 1):</strong> os textos, competências e projetos exibidos são provisórios e serão substituídos por conteúdo verificado na fase 2.</p>
+  </div>
+
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+      <a class="marca" href="#inicio" aria-label="Ir para o início — Leonardo Silva Alves">
+        <span class="marca__inicial" aria-hidden="true">L</span>
+        <span class="marca__nome">Leonardo Silva Alves</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="menu-navegacao"
+              aria-label="Abrir menu de navegação">
+        <span class="menu-toggle__icone" aria-hidden="true"></span>
+      </button>
+
+      <nav class="navegacao" id="menu-navegacao" aria-label="Navegação principal">
+        <ul class="navegacao__lista">
+          <li><a class="navegacao__link" href="#inicio">Início</a></li>
+          <li><a class="navegacao__link" href="#sobre">Sobre</a></li>
+          <li><a class="navegacao__link" href="#competencias">Competências</a></li>
+          <li><a class="navegacao__link" href="#projetos">Projetos</a></li>
+          <li><a class="navegacao__link" href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Apresentação -->
+    <section class="secao apresentacao" id="inicio" aria-labelledby="titulo-apresentacao">
+      <div class="container apresentacao__interno">
+        <div class="apresentacao__texto">
+          <p class="apresentacao__saudacao" id="apresentacao-saudacao"></p>
+          <h1 class="apresentacao__nome" id="titulo-apresentacao"></h1>
+          <p class="apresentacao__titulo" id="apresentacao-titulo"></p>
+          <p class="apresentacao__resumo" id="apresentacao-resumo"></p>
+          <div class="apresentacao__acoes" id="apresentacao-acoes"></div>
         </div>
-    </header>
+        <div class="apresentacao__avatar">
+          <img class="avatar" id="apresentacao-avatar" src="img/leonardo-silva-alves.jpg" alt="Foto de Leonardo Silva Alves">
+        </div>
+      </div>
+    </section>
 
-    <main>
-        <section class="skills">
-            <h2>Minhas Competências</h2>
-            <div class="skills-container">
-                <div class="skill-card">
-                    <h3>Atendimento ao Público</h3>
-                    <p>2 anos de experiência no atendimento e suporte ao cliente.</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Gestão Administrativa</h3>
-                    <p>Experiência com gestão de documentos e processos administrativos.</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Programação</h3>
-                    <p>Conhecimento em Python, JavaScript, SQL e outras linguagens de programação.</p>
-                </div>
-            </div>
-        </section>
+    <!-- Sobre -->
+    <section class="secao" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="container">
+        <h2 class="secao__titulo" id="titulo-sobre">Sobre</h2>
+        <div class="sobre__texto" id="sobre-texto"></div>
+      </div>
+    </section>
 
-        <section class="projects">
-            <h2>Meus Projetos</h2>
-            <div class="project-cards">
-                <div class="project-card">
-                    <h3>Conversor de Moedas</h3>
-                    <p>Conversor de moedas com gráfico interativo usando Chart.js.</p>
-                    <a href="https://leonardosilvaalves.github.io/conversor-moedas/" class="project-link" target="_blank">Ver Projeto</a>
-                </div>
-                <div class="project-card">
-                    <h3>Movie Finder - Estilo Netflix</h3>
-                    <p>Aplicação para buscar filmes populares com a API do TMDb.</p>
-                    <a href="https://leonardosilvaalves.github.io/MoviesFinder/" class="project-link" target="_blank">Ver Projeto</a>
-                </div>
-            </div>
-        </section>
+    <!-- Competências -->
+    <section class="secao secao--alternada" id="competencias" aria-labelledby="titulo-competencias">
+      <div class="container">
+        <h2 class="secao__titulo" id="titulo-competencias">Competências</h2>
+        <p class="secao__descricao" id="competencias-descricao"></p>
+        <ul class="competencias__grade" id="competencias-lista" role="list"></ul>
+      </div>
+    </section>
 
-        <section class="skills-chart">
-            <h2>Gráfico de Habilidades</h2>
-            <canvas id="skills-chart"></canvas>
-        </section>
-    </main>
+    <!-- Projetos -->
+    <section class="secao" id="projetos" aria-labelledby="titulo-projetos">
+      <div class="container">
+        <h2 class="secao__titulo" id="titulo-projetos">Projetos em destaque</h2>
+        <p class="secao__descricao" id="projetos-descricao"></p>
+        <ul class="projetos__grade" id="projetos-lista" role="list"></ul>
+        <p class="projetos__mais" id="projetos-mais"></p>
+      </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2025 Leonardo da Silva Alves | Todos os direitos reservados</p>
-    </footer>
+    <!-- Contato -->
+    <section class="secao secao--alternada" id="contato" aria-labelledby="titulo-contato">
+      <div class="container contato__interno">
+        <h2 class="secao__titulo" id="titulo-contato">Contato</h2>
+        <p class="contato__texto" id="contato-texto"></p>
+        <div class="contato__acoes" id="contato-acoes"></div>
+      </div>
+    </section>
+  </main>
 
-    <script src="script.js"></script>
+  <footer class="rodape">
+    <div class="container rodape__interno">
+      <p class="rodape__texto" id="rodape-texto"></p>
+      <a class="rodape__topo" href="#inicio">Voltar ao início ↑</a>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="container noscript-aviso">
+      <h2>Conteúdo básico (sem JavaScript)</h2>
+      <p>Este portfólio pertence a <strong>Leonardo Silva Alves</strong>.
+         O conteúdo completo é montado por JavaScript a partir de dados locais,
+         sem qualquer chamada a APIs externas.</p>
+      <p>Perfil no GitHub:
+         <a href="https://github.com/LeonardoSilvaAlves" rel="noopener">github.com/LeonardoSilvaAlves</a>
+      </p>
+      <p>Para ver apresentação, competências e projetos, ative o JavaScript do navegador.</p>
+    </div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

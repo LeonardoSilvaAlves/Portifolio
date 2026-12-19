@@ -1,0 +1,698 @@
+/* ==========================================================================
+ * style.css — Portfólio Leonardo Silva Alves (fase 1)
+ * Sem dependências externas: tipografia do sistema, CSS puro.
+ * Tema claro/escuro automático, foco visível, contraste AA, responsivo e
+ * respeito a prefers-reduced-motion.
+ * ========================================================================== */
+
+:root {
+  --fundo: #f6f8fc;
+  --superficie: #ffffff;
+  --superficie-alternada: #eef2f9;
+  --texto: #1b2434;
+  --texto-suave: #47536b;
+  --primaria: #2f4f8f;
+  --primaria-forte: #24407a;
+  --primaria-suave: #e3eaf7;
+  --sobre-primaria: #ffffff;
+  --borda: #d8dfeb;
+  --aviso-fundo: #fdf3d7;
+  --aviso-texto: #6b4e00;
+  --aviso-borda: #e6c96a;
+  --selo-fundo: #f0e6ff;
+  --selo-texto: #5b3a91;
+  --sombra: 0 1px 2px rgb(27 36 52 / 6%), 0 6px 20px rgb(27 36 52 / 6%);
+  --brilho-primaria: rgb(47 79 143 / 30%);
+  --raio: 0.75rem;
+  --largura-maxima: 70rem;
+  --altura-cabecalho: 4.25rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #10141d;
+    --superficie: #171e2b;
+    --superficie-alternada: #141a26;
+    --texto: #e8ecf4;
+    --texto-suave: #aab6ca;
+    --primaria: #93b3ef;
+    --primaria-forte: #b3c9f5;
+    --primaria-suave: #22304a;
+    --sobre-primaria: #10141d;
+    --borda: #2b3548;
+    --aviso-fundo: #33290f;
+    --aviso-texto: #f2d98c;
+    --aviso-borda: #6b5a24;
+    --selo-fundo: #2e2545;
+    --selo-texto: #cbb3f0;
+    --sombra: 0 1px 2px rgb(0 0 0 / 35%), 0 6px 20px rgb(0 0 0 / 25%);
+    --brilho-primaria: rgb(147 179 239 / 25%);
+    color-scheme: dark;
+  }
+}
+
+/* --------------------------------- Base ---------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--primaria);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--primaria-forte);
+}
+
+/* Foco sempre visível para navegação por teclado. */
+:focus-visible {
+  outline: 3px solid var(--primaria);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--largura-maxima));
+  margin-inline: auto;
+}
+
+/* Link "pular para o conteúdo": escondido até receber foco. */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  border-radius: 0.4rem;
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--sobre-primaria);
+}
+
+/* ------------------------- Aviso de versão (fase 1) ---------------------- */
+
+.aviso-fase {
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  border-bottom: 1px solid var(--aviso-borda);
+  padding: 0.6rem 1.25rem;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.aviso-fase p {
+  margin: 0;
+  max-width: var(--largura-maxima);
+  margin-inline: auto;
+}
+
+/* ------------------------------- Cabeçalho ------------------------------- */
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--altura-cabecalho);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.marca__inicial {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  font-size: 1.1rem;
+}
+
+.marca__nome {
+  font-size: 0.95rem;
+}
+
+.navegacao__lista {
+  display: flex;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navegacao__link {
+  display: block;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.45rem;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.navegacao__link:hover {
+  background: var(--primaria-suave);
+  color: var(--primaria-forte);
+}
+
+.navegacao__link--ativo {
+  background: var(--primaria-suave);
+  color: var(--primaria-forte);
+}
+
+/* Botão do menu móvel (hambúrguer desenhado em CSS). */
+.menu-toggle {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+  background: var(--superficie);
+  cursor: pointer;
+}
+
+.menu-toggle__icone,
+.menu-toggle__icone::before,
+.menu-toggle__icone::after {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  margin-inline: auto;
+  background: var(--texto);
+  border-radius: 2px;
+  content: "";
+}
+
+.menu-toggle__icone {
+  position: relative;
+}
+
+.menu-toggle__icone::before {
+  position: absolute;
+  top: -6px;
+}
+
+.menu-toggle__icone::after {
+  position: absolute;
+  top: 6px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icone {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icone::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icone::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* -------------------------------- Seções --------------------------------- */
+
+.secao {
+  padding: 4.5rem 0;
+  /* Compensa o cabeçalho fixo ao navegar por âncoras. */
+  scroll-margin-top: calc(var(--altura-cabecalho) + 1rem);
+}
+
+/* Entrada suave ao rolar: só ativa quando o JavaScript adiciona a classe
+   `animar-entrada` no <html>. Sem JS, ou com movimento reduzido, as seções
+   permanecem sempre visíveis (aparecimento instantâneo, sem ocultação). */
+html.animar-entrada .secao--entrar {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+html.animar-entrada .secao--visivel {
+  opacity: 1;
+  transform: none;
+}
+
+.secao--alternada {
+  background: var(--superficie-alternada);
+}
+
+.secao__titulo {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+}
+
+.secao__descricao {
+  max-width: 46rem;
+  color: var(--texto-suave);
+}
+
+/* ------------------------------ Apresentação ----------------------------- */
+
+.apresentacao {
+  padding: 5rem 0 4.5rem;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, var(--primaria-suave), transparent 60%),
+    var(--fundo);
+}
+
+.apresentacao__interno {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.apresentacao__saudacao {
+  margin-bottom: 0.25rem;
+  color: var(--primaria);
+  font-weight: 600;
+}
+
+.apresentacao__nome {
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+
+.apresentacao__titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.apresentacao__resumo {
+  max-width: 40rem;
+  color: var(--texto-suave);
+}
+
+.apresentacao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.apresentacao__avatar {
+  display: flex;
+  justify-content: center;
+}
+
+/* Foto real do titular: quadrada recortada em círculo, sem animação própria;
+   a única animação herdada é a entrada da seção, desativada com
+   prefers-reduced-motion. */
+.avatar {
+  display: block;
+  width: clamp(9rem, 22vw, 13rem);
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 0.25rem solid var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+/* -------------------------------- Botões --------------------------------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.botao--primario {
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+}
+
+.botao--primario:hover {
+  background: var(--primaria-forte);
+  color: var(--sobre-primaria);
+}
+
+.botao--secundario {
+  background: var(--superficie);
+  border-color: var(--borda);
+  color: var(--texto);
+}
+
+.botao--secundario:hover {
+  border-color: var(--primaria);
+  color: var(--primaria-forte);
+}
+
+.botao:active {
+  transform: translateY(1px);
+}
+
+/* ------------------------------ Competências ----------------------------- */
+
+.competencias__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+}
+
+.competencia-card {
+  padding: 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.competencia-card__nome {
+  font-size: 1.02rem;
+  margin-bottom: 0.35rem;
+}
+
+.competencia-card__detalhe {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* -------------------------------- Projetos ------------------------------- */
+
+.projetos__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+}
+
+.projeto-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* Hover (e foco por teclado, via :focus-within): o card eleva, a borda fica
+   primária e ganha um brilho suave na cor da marca. */
+.projeto-card:hover,
+.projeto-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--primaria);
+  box-shadow: var(--sombra), 0 0 0 1px var(--primaria), 0 12px 28px var(--brilho-primaria);
+}
+
+.projeto-card__nome {
+  font-size: 1.1rem;
+}
+
+.projeto-card__descricao {
+  flex: 1;
+  font-size: 0.93rem;
+  color: var(--texto-suave);
+}
+
+.projeto-card__tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.projeto-card__tag {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--primaria-suave);
+  color: var(--primaria-forte);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.projeto-card__link {
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+.projetos__mais {
+  margin-top: 1.75rem;
+  color: var(--texto-suave);
+}
+
+/* -------------------------------- Contato -------------------------------- */
+
+.contato__interno {
+  max-width: 46rem;
+}
+
+.contato__texto {
+  color: var(--texto-suave);
+}
+
+.contato__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* --------------------------------- Rodapé -------------------------------- */
+
+.rodape {
+  padding: 2rem 0;
+  border-top: 1px solid var(--borda);
+  background: var(--superficie);
+}
+
+.rodape__interno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rodape__texto {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.rodape__topo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ------------------------- Selos e avisos diversos ----------------------- */
+
+.selo-provisorio {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--selo-fundo);
+  color: var(--selo-texto);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.noscript-aviso {
+  margin-block: 2rem;
+  padding: 1.5rem;
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  border: 1px solid var(--aviso-borda);
+  border-radius: var(--raio);
+}
+
+/* ---------------------- Botão flutuante "voltar ao topo" ----------------- */
+/* Criado pelo main.js; sem JS ele simplesmente não existe na página. */
+
+.botao-topo {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--primaria);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+}
+
+.botao-topo--visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.botao-topo:hover {
+  border-color: var(--primaria);
+  background: var(--primaria-suave);
+  color: var(--primaria-forte);
+}
+
+.botao-topo:active {
+  transform: translateY(1px);
+}
+
+/* ------------------------------- Responsivo ------------------------------ */
+
+@media (max-width: 47.99rem) {
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Painel do menu móvel: escondido até o botão ser ativado. */
+  .navegacao {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--superficie);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+    display: none;
+  }
+
+  .navegacao--aberta {
+    display: block;
+  }
+
+  .navegacao__lista {
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.75rem 1.25rem 1rem;
+  }
+
+  .navegacao__link {
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+  }
+
+  .apresentacao {
+    padding-top: 3.25rem;
+  }
+
+  .apresentacao__interno {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .apresentacao__avatar {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .secao {
+    padding: 3.25rem 0;
+  }
+}
+
+/* --------------------------- Movimento reduzido -------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .projeto-card:hover {
+    transform: none;
+  }
+
+  .botao:active {
+    transform: none;
+  }
+}
