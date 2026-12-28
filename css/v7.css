@@ -1,0 +1,165 @@
+.avenue {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 24px auto 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+.avenue strong {
+  font: 700 12px monospace;
+  color: var(--accent);
+  padding: 8px;
+}
+.avenue button {
+  flex: 1 1 auto;
+  background: var(--panel2);
+  color: var(--text);
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.avenue button:first-of-type,
+.avenue button:hover,
+#studio .workspace button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+#studio .brief {
+  padding: 16px;
+  background: var(--panel2);
+  border-radius: 16px;
+  margin: 14px 0;
+}
+.street {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--scene) center/cover;
+  border-radius: 15px;
+  margin: 12px 0;
+  height: clamp(220px, 35vh, 360px);
+}
+.street:before,
+.street:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.street[data-weather="dusk"]:before {
+  background: linear-gradient(#6425b999, #ff7029c9 65%, #170923);
+}
+.street[data-weather="rain"]:before {
+  background: #12274590;
+}
+.street[data-weather="rain"]:after {
+  inset: -60px;
+  background: repeating-linear-gradient(
+      105deg,
+      transparent 0 12px,
+      #aae5ff88 13px,
+      transparent 14px 25px
+    )
+    0 0/100% 18px;
+  mask-image: repeating-linear-gradient(#000 0 9px, transparent 10px 30px);
+  animation: pour 0.5s linear infinite;
+}
+@keyframes pour {
+  to {
+    transform: translate(-8px, 30px);
+  }
+}
+.road {
+  position: absolute;
+  inset: 22% 0 0;
+  display: flex;
+  align-items: end;
+  border-bottom: 32px solid #262640;
+}
+#studio .road button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0 1%;
+  padding: 4px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  border-radius: 3px 3px 0 0;
+  background: #1d2043;
+  color: white;
+  font: 700 clamp(10px, 2vw, 14px) monospace;
+  border: 2px solid #878bd1;
+}
+.road button:after {
+  content: "";
+  position: absolute;
+  inset: 24px 10% 4px;
+  background:
+    repeating-linear-gradient(#0000 0 7px, #171c37 7px 12px),
+    repeating-linear-gradient(
+      90deg,
+      #ffd486 0 12%,
+      #27284a 12% 24%,
+      #92c9ff 24% 36%,
+      #171c37 36% 48%
+    );
+}
+.walker {
+  position: absolute;
+  bottom: -26px;
+  width: 30px;
+  transform: translateX(-50%);
+  transition: left 0.55s;
+  z-index: 1;
+  pointer-events: none;
+}
+.walker svg {
+  shape-rendering: crispEdges;
+  filter: drop-shadow(2px 3px #171529);
+}
+.walker.walking rect {
+  animation: step 0.18s alternate infinite;
+}
+.walker rect + rect {
+  animation-direction: alternate-reverse !important;
+}
+@keyframes step {
+  to {
+    transform: translateY(-3px);
+  }
+}
+.weekplot {
+  display: flex;
+  align-items: end;
+  height: 155px;
+  gap: 5px;
+  margin: 15px 0;
+}
+#studio .weekplot button {
+  flex: 1;
+  min-width: 0;
+  padding: 2px;
+  background: linear-gradient(var(--accent), var(--cold));
+  color: var(--accent-text);
+  border-radius: 8px 8px 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .street:after,
+  .walker,
+  .walker.walking rect {
+    animation: none !important;
+    transition: none;
+  }
+}
+@media print {
+  .avenue {
+    display: none;
+  }
+}

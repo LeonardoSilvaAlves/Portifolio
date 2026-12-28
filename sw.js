@@ -1,4 +1,4 @@
-const nameKey = "leosys-v6-01";
+const nameKey = "leosys-v7-01";
 const files = [
   "index.html",
   "en.html",
@@ -6,6 +6,8 @@ const files = [
   "css/system.css",
   "css/studio.css",
   "js/v6.js",
+  "js/v7.js",
+  "css/v7.css",
   "js/system.js",
   "js/system-en.js",
   "js/studio.js",
@@ -37,7 +39,7 @@ self.addEventListener("activate", (e) =>
   e.waitUntil(
     (async () => {
       for (const key of await caches.keys())
-        if (key.startsWith("leosys-v6-") && key !== nameKey)
+        if (/^leosys-v[67]-/.test(key) && key !== nameKey)
           await caches.delete(key);
       await self.clients.claim();
     })(),

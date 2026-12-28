@@ -214,6 +214,14 @@
         "São Paulo · Computer Science at UNASP · IT technician since 2022",
       ),
     );
+    node(
+      p,
+      "p",
+      L(
+        "Como Jovem Aprendiz do Hospital Israelita Albert Einstein na UBS Arrastão, orientei usuários e atualizei cadastros.",
+        "As an apprentice at Hospital Israelita Albert Einstein at UBS Arrastão, I guided patients and updated records.",
+      ),
+    );
     node(p, "h3", L("Da recepção à tecnologia", "From reception to tech"));
     node(
       p,
@@ -252,11 +260,11 @@
     );
     const qa = [
       [
-        /exper|hotel|ape |trabalh|work|career|carreira/,
+        /einstein|ubs|exper|hotel|ape |trabalh|work|career|carreira/,
         L("Experiência", "Experience"),
         L(
-          "Fui recepcionista na Apê Smart Studios de setembro de 2024 a outubro de 2025. Depois, trabalhei como assistente de TI e Dados até junho de 2026.",
-          "I worked at Apê Smart Studios as a receptionist from September 2024 to October 2025, then as an IT and Data Assistant until June 2026.",
+          "Fui Jovem Aprendiz no Hospital Israelita Albert Einstein, na UBS Arrastão. Fui recepcionista na Apê Smart Studios de setembro de 2024 a outubro de 2025. Depois, trabalhei como assistente de TI e Dados até junho de 2026.",
+          "I was an apprentice at Hospital Israelita Albert Einstein, UBS Arrastão. I worked at Apê Smart Studios as a receptionist from September 2024 to October 2025, then as an IT and Data Assistant until June 2026.",
         ),
       ],
       [
@@ -358,6 +366,7 @@
       if (stats.last !== today) {
         stats.last = today;
         stats.days++;
+        window.dispatchEvent(new Event("daily-won"));
         save("ls-stats", stats);
         win(17);
       }
@@ -1380,6 +1389,23 @@
     all,
     ui,
   });
+  extras.push(
+    ...window.buildSeven({
+      apps,
+      titles,
+      open,
+      node,
+      btn,
+      L,
+      en,
+      save,
+      read,
+      data,
+      currency,
+      stats,
+      $,
+    }),
+  );
   const shareable = [
     ...extras,
     "profile",

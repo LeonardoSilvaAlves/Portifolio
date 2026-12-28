@@ -8,6 +8,14 @@ Sou Leonardo da Silva Alves, estudante de Ciência da Computação no UNASP, em 
 
 [Perfil em 30 segundos](https://leonardosilvaalves.github.io/Portifolio/?app=profile) · [English](en.html) · [Currículo](Leonardo-CV.pdf) · [Résumé](Leonardo-CV-EN.pdf)
 
+## V7 · Experiência e simulações
+
+De janeiro a dezembro de 2023, fui Jovem Aprendiz em Administração e Controle de Fluxo no Hospital Israelita Albert Einstein, na UBS Arrastão. Orientei usuários e atualizei cadastros nos sistemas da unidade.
+
+[Explorar Paulista](https://leonardosilvaalves.github.io/Portifolio/?app=city) · [Para recrutadores](https://leonardosilvaalves.github.io/Portifolio/?app=recruit) · [Chamados de TI](https://leonardosilvaalves.github.io/Portifolio/?app=tickets) · [Hotel em dados](https://leonardosilvaalves.github.io/Portifolio/?app=insights)
+
+O passeio usa clima simulado. Cada missão diária concluída libera uma cor para o personagem. Os chamados e os dados do hotel são fictícios.
+
 ## V6 · Avenida Paulista em pixel art
 
 [Dia](https://leonardosilvaalves.github.io/Portifolio/?theme=light) · [Noite](https://leonardosilvaalves.github.io/Portifolio/?theme=dark)
@@ -83,5 +91,5 @@ python tests/journey.py
 python tests/journey.py en
 python tests/v6.py
 python tests/v6.py en
+python tests/v7.py
 ```
-
