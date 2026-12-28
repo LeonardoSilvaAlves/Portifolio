@@ -75,6 +75,30 @@ dialog{padding:0;background:var(--panel);color:var(--text);border:1px solid var(
 .proof:hover,.study summary:hover,.result a:hover{text-decoration:underline}
 @media(max-width:760px){.study{grid-template-columns:1fr;gap:16px}.result{padding:16px}}
 @media print{.proof{display:none!important} .project-card[hidden]{display:flex!important} :root{--bg:white;--text:#111;--muted:#333;--panel:white;--panel2:#f5f5f5;--line:#ccc;--accent:#315423} body{font-size:11pt;background:white}.header,.portrait,.actions,.contact-inline,.filters,.all-repos,.project-visual,.project-actions,.lab-grid,.lab-section,.footer,.skip,.contact-section,dialog{display:none!important}.wrap{width:100%;max-width:none}.hero{padding:0 0 12px}.hero-grid,.about-grid,.education-grid{display:block}.hero h1{font-size:30pt;letter-spacing:-.04em;line-height:1.1;margin:0 0 9px}.hero h1 br{display:block}.hero h1 span{color:#111}.role{font-size:13pt}.hero-description,.about-copy{font-size:11pt;line-height:1.5}.fact-strip{margin:4px 0;padding:10px 0}.section{padding:15px 0;break-inside:auto}.section-heading{margin-bottom:10px}.section-heading h2{font-size:20pt;margin:5px 0}.section-heading>p{display:none}.experience-entry{padding:10px 0;break-inside:avoid}.skills-grid,.projects-grid{grid-template-columns:repeat(2,1fr);gap:8px}.skill-card,.project-card,.edu-item{break-inside:avoid;padding:10px}.skill-icon{display:none}.skill-card{gap:7px}.project-body{padding:0}.project-body p{margin:5px 0}.education-grid>div{margin:9px 0}.education-list{gap:5px}.edu-icon{display:none} a{color:#111} }
+html[data-neon] #arcade{--glow:#6dfaea}
+html[data-neon][data-theme=dark],html[data-neon]:not([data-theme]){--bg:#100c21;--panel:#1b1532;--panel2:#281d45;--accent:#70fbe1;--line:#45375c;--accent-text:#101322}
+html[data-neon][data-theme=light]{--bg:#f4efff;--panel2:#e7deff;--accent:#6235a3;--line:#d3c6ee}
+.arc-box{--glow:#c4f47f;color:#f5f6ff;background:#111522;border:1px solid #394258;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.arc-top{display:flex;align-items:center;gap:22px;padding:32px;background:linear-gradient(105deg,#131828 20%,transparent),repeating-linear-gradient(0deg,#948aff16 0 1px,transparent 1px 23px),repeating-linear-gradient(90deg,#948aff16 0 1px,transparent 1px 23px),#262044;border-bottom:1px solid #454265}
+.arc-bot{width:68px;color:var(--glow);filter:drop-shadow(0 0 16px #bdfa672b)}
+.arc-box small,.arc-score{font:700 13px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--glow)}
+.arc-top h2{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:1.1;margin:3px 0 0;color:#fff}
+.arc-score{margin-left:auto;width:27%;text-align:right}.arc-score progress{display:block;width:100%;margin-top:8px;accent-color:var(--glow);height:14px}
+.arc-layout{display:grid;grid-template-columns:35% 1fr}.arc-play,.arc-map{padding:clamp(18px,3vw,36px);min-width:0}.arc-map{background:#171d2e}
+.arc-box button{background:#232b40;color:#fff;border:1px solid #48536b;border-radius:10px;padding:12px;font-size:14px;line-height:1.4;font-family:inherit;font-weight:600;cursor:pointer;min-height:46px}
+.arc-box button:hover,.arc-box button:focus-visible{border-color:var(--glow);outline:1px solid var(--glow)}
+.arc-box button[aria-pressed=true],#arc-next,#arc-theme{background:var(--glow);color:#111522;border-color:transparent}
+#arc-list button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;margin-top:12px}
+#arc-list span{font:700 12px monospace;margin-left:auto;white-space:nowrap}
+.arc-box p{color:#c2cade;font-size:15px;line-height:1.55;margin:12px 0}.arc-play h3{font-size:24px;color:white;margin:0}
+#arc-board{display:grid;gap:8px;margin:20px 0;grid-template-columns:repeat(3,1fr)}#arc-board button{font:700 16px monospace;min-width:0;min-height:60px}
+#arc-board[data-kind="1"]{grid-template-columns:1fr}#arc-board[data-kind="1"] button{text-align:left}
+#arc-board[data-kind="2"]{max-width:320px;margin-inline:auto}
+#arc-board button.lit{background:#c3b2ff;color:#15112b;box-shadow:0 0 13px #937ffe33}
+#arc-log{color:var(--glow);min-height:24px}.arc-controls{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.arc-layout{grid-template-columns:1fr}.arc-top{padding:20px;flex-wrap:wrap;gap:12px}.arc-bot{width:44px}.arc-score{width:100%;text-align:left}.arc-box small{font-size:11px}#arc-board button{padding:6px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.arc-bot{animation:floatBot 3s ease-in-out infinite}@keyframes floatBot{50%{transform:translateY(-6px)}}}
+@media print{#arcade{display:none!important}}
 </style>
 </head>
 <body>
@@ -89,7 +113,7 @@ dialog{padding:0;background:var(--panel);color:var(--text);border:1px solid var(
 <div><div class="eyebrow">Tecnologia · Dados · Desenvolvimento</div><h1>Leonardo<br><span>Silva Alves.</span></h1>
 <p class="role">Desenvolvedor front-end &amp; estudante de Ciência da Computação.</p>
 <p class="hero-description">Na Apê Smart Studios, passei da recepção para a equipe de TI e dados. Hoje desenvolvo interfaces web e uso o que aprendi na hotelaria para criar ferramentas como o painel de ocupação e receita.</p>
-<div class="actions"><a class="button primary" href="#projetos">Explorar projetos</a><a class="button secondary" href="#laboratorio">Testar o painel</a><a class="button secondary" href="https://www.linkedin.com/in/leonardo-da-silva-alves-50450322a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+<div class="actions"><a class="button primary" href="#projetos">Explorar projetos</a><a class="button secondary" href="#arcade">Jogar no Arcade</a><a class="button secondary" href="https://www.linkedin.com/in/leonardo-da-silva-alves-50450322a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
 <div class="contact-inline"><a href="https://github.com/LeonardoSilvaAlves" target="_blank" rel="noopener noreferrer">GitHub / LeonardoSilvaAlves</a><span class="sep" aria-hidden="true"></span><span>São Paulo, Brasil</span><span class="sep" aria-hidden="true"></span><button class="print-profile" type="button" style="background:none;border:0;color:inherit;cursor:pointer;padding:0;font:inherit;text-decoration:underline;text-underline-offset:4px">Salvar perfil em PDF</button></div>
 </div>
 <figure class="portrait"><div class="portrait-frame"><span class="portrait-fallback" aria-hidden="true">LS</span><img src="img/leonardo-silva-alves.jpg" alt="Foto de Leonardo Silva Alves" width="400" height="400" fetchpriority="high"></div><figcaption class="portrait-caption"><div><b>Leonardo da Silva Alves</b><span>Computação e Tecnologia da Informação</span></div><span class="loc">SP, BR</span></figcaption></figure>
@@ -128,7 +152,14 @@ dialog{padding:0;background:var(--panel);color:var(--text);border:1px solid var(
 <form class="terminal-form" id="terminal-form"><label class="terminal-prompt" for="terminal-input">leo@dev:~$</label><input class="terminal-input" id="terminal-input" name="command" placeholder="help" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100"><button class="terminal-run" type="submit">Enviar</button></form></div>
 <div class="commands" aria-label="Comandos rápidos"><button type="button" class="command-chip" data-command="help">help</button><button type="button" class="command-chip" data-command="sobre">sobre</button><button type="button" class="command-chip" data-command="skills">skills</button><button type="button" class="command-chip" data-command="projetos">projetos</button><button type="button" class="command-chip" data-command="contato">contato</button><button type="button" class="command-chip" data-command="clear">clear</button></div><p class="terminal-note">Terminal demonstrativo: aceita comandos do portfólio, não executa comandos do sistema.</p>
 </div></article></div></div></section>
-<section class="section" id="formacao"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">Formação</div><h2>Aprendizado contínuo.</h2></div><p>Minha base acadêmica e os principais cursos que complementam minha formação em tecnologia.</p></div><div class="education-grid">
+<section class="section" id="arcade" aria-labelledby="arc-title"><div class="wrap">
+<div class="arc-box"><div class="arc-top">
+<svg class="arc-bot" viewBox="0 0 19 18" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M8 0h3v3H8zM9 3h1v2H9zM3 5h13v1h2v8h-2v2H3v-2H1V6h2zM0 8h1v4H0zM18 8h1v4h-1zM4 16h3v2H4zM12 16h3v2h-3z"/><path fill="#131828" d="M3 7h13v6H3z"/><path fill="#fff" d="M5 9h2v2H5zM12 9h2v2h-2z"/></svg>
+<div><small>PLAYER 01 &nbsp; / &nbsp; <span id="arc-rank"></span></small><h2 id="arc-title">Leo Arcade</h2></div>
+<div class="arc-score"><strong id="arc-xp"></strong><progress id="arc-bar" max="300" value="0" aria-label="Experiência"></progress></div></div>
+<div class="arc-layout"><div class="arc-map"><small>Selecione uma missão</small><div id="arc-list"></div><p id="arc-badges" style="color:var(--glow)"></p><p id="arc-loot"></p><button id="arc-theme" hidden>Usar tema Neon</button></div>
+<div class="arc-play"><h3 id="arc-name"></h3><p id="arc-task"></p><div id="arc-board"></div><p id="arc-log" role="status"></p><div class="arc-controls"><button id="arc-reset">Reiniciar missão</button><button id="arc-next" hidden>Próxima missão →</button></div></div></div>
+</div></div></section><section class="section" id="formacao"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">Formação</div><h2>Aprendizado contínuo.</h2></div><p>Minha base acadêmica e os principais cursos que complementam minha formação em tecnologia.</p></div><div class="education-grid">
 <div><h3>Formação acadêmica</h3><div class="education-list"><article class="edu-item"><span class="edu-icon">CC</span><div><h3>Ciência da Computação</h3><p>Centro Universitário Adventista de São Paulo — UNASP</p><span>2026 · Cursando</span></div></article><article class="edu-item"><span class="edu-icon">TI</span><div><h3>Técnico em Tecnologia da Informação</h3><p>Formação técnica</p><span>Concluído em 2022</span></div></article></div></div>
 <div><h3>Cursos complementares</h3><div class="education-list"><article class="edu-item"><span class="edu-icon">BD</span><div><h3>Big Data</h3><p>Hospital Israelita Albert Einstein</p><span>2023</span></div></article><article class="edu-item"><span class="edu-icon">IS</span><div><h3>Information Security</h3><p>Hospital Israelita Albert Einstein</p><span>2023</span></div></article><article class="edu-item"><span class="edu-icon">ST</span><div><h3>Segurança em Tecnologia da Informação</h3><p>Fundação Bradesco</p><span>2023</span></div></article></div></div>
 </div></div></section>
@@ -199,14 +230,79 @@ chart.replaceChildren(...values.map((value,i)=>{const button=document.createElem
 function renderDay(){const [occ,adr]=weekData[week][selectedDay];setText('day-detail',fullDays[selectedDay]+': '+occ+'% de ocupação · '+money(adr)+' de diária média · '+money(occ*adr)+' em receita.')}
 document.querySelectorAll('.period').forEach(b=>b.addEventListener('click',()=>{week=Number(b.dataset.week);document.querySelectorAll('.period').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderDashboard()}));metric.addEventListener('change',renderDashboard);renderDashboard();
 const termOutput=document.getElementById('terminal-output'),termInput=document.getElementById('terminal-input'),termHistory=[];let termIndex=0;
-const terminalReplies={help:'Comandos: help, sobre, skills, experiencia, projetos, contato, clear.\nDica: use "ir projetos", "ir sobre" ou "ir lab" para abrir uma seção.',sobre:'Leonardo da Silva Alves\nEstudante de Ciência da Computação na UNASP. Técnico em TI desde 2022, com experiência em suporte e análise de dados.',skills:'Desenvolvimento: HTML, CSS, JavaScript, React, TypeScript e C.\nDados: Python, SQL, Excel e relatórios.\nTI: suporte técnico, redes e sistemas.',experiencia:'Apê Smart Studios\n2025–2026: Assistente de TI e Dados.\n2024–2025: Recepcionista.',projetos:'MoviesFinder · Controle de impressora Elgin · Movies-Patin · MelhorarDia · Restaurante Gourmet · Portfólio.\nDigite "ir projetos" para conhecer os detalhes.',contato:'GitHub: github.com/LeonardoSilvaAlves\nLinkedIn: linkedin.com/in/leonardo-da-silva-alves-50450322a\nDigite "ir contato" para abrir os links.'};
+const terminalReplies={help:'Comandos: help, sobre, skills, experiencia, projetos, contato, clear.\nDica: use "ir projetos", "ir sobre" ou "ir arcade" para abrir uma seção.',sobre:'Leonardo da Silva Alves\nEstudante de Ciência da Computação na UNASP. Técnico em TI desde 2022, com experiência em suporte e análise de dados.',skills:'Desenvolvimento: HTML, CSS, JavaScript, React, TypeScript e C.\nDados: Python, SQL, Excel e relatórios.\nTI: suporte técnico, redes e sistemas.',experiencia:'Apê Smart Studios\n2025–2026: Assistente de TI e Dados.\n2024–2025: Recepcionista.',projetos:'MoviesFinder · Controle de impressora Elgin · Movies-Patin · MelhorarDia · Restaurante Gourmet · Portfólio.\nDigite "ir projetos" para conhecer os detalhes.',contato:'GitHub: github.com/LeonardoSilvaAlves\nLinkedIn: linkedin.com/in/leonardo-da-silva-alves-50450322a\nDigite "ir contato" para abrir os links.'};
 function appendLine(text,command=false){const p=document.createElement('p');if(command)p.className='terminal-command';p.textContent=text;termOutput.append(p)}
 function runCommand(input){const raw=input.trim();if(!raw)return;const command=normalize(raw);termHistory.push(raw);termIndex=termHistory.length;termInput.value='';
 if(command==='clear'){termOutput.replaceChildren();return}
-appendLine('leo@dev:~$ '+raw,true);const sectionMap={inicio:'inicio',sobre:'sobre',skills:'competencias',competencias:'competencias',projetos:'projetos',lab:'laboratorio',laboratorio:'laboratorio',formacao:'formacao',contato:'contato'};
+appendLine('leo@dev:~$ '+raw,true);const sectionMap={inicio:'inicio',sobre:'sobre',skills:'competencias',competencias:'competencias',projetos:'projetos',arcade:'arcade',lab:'laboratorio',laboratorio:'laboratorio',formacao:'formacao',contato:'contato'};
 if(Object.prototype.hasOwnProperty.call(terminalReplies,command))appendLine(terminalReplies[command]);else if(command.startsWith('ir ')&&Object.prototype.hasOwnProperty.call(sectionMap,command.slice(3))){appendLine('Abrindo seção…');document.getElementById(sectionMap[command.slice(3)]).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}else appendLine('Comando não encontrado. Digite help para ver as opções.');termOutput.scrollTop=termOutput.scrollHeight;}
 document.getElementById('terminal-form').addEventListener('submit',e=>{e.preventDefault();runCommand(termInput.value)});document.querySelectorAll('.command-chip').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.command)));termInput.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&termHistory.length){e.preventDefault();termIndex=Math.max(0,termIndex-1);termInput.value=termHistory[termIndex]}else if(e.key==='ArrowDown'&&termHistory.length){e.preventDefault();termIndex=Math.min(termHistory.length,termIndex+1);termInput.value=termIndex===termHistory.length?'':termHistory[termIndex]}});
 
+(()=>{
+const el=id=>document.getElementById('arc-'+id),board=el('board'),log=el('log');
+const names=['Memória de código','Plantão de dados','Rede apagada'],badges=['Cache perfeito','Olho de analista','Rede online'];
+const key='leo-arcade-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const medals=new Set(names.map((_,i)=>i).filter(i=>saved.wins?.includes?.(i)));
+let neon=medals.size===3&&saved.neon===true,current=0,timer;
+function save(){try{localStorage.setItem(key,JSON.stringify({wins:[...medals],neon}))}catch{}}
+function button(parent,label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;parent.append(b);return b}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+names.forEach((name,i)=>{const b=button(el('list'),'0'+(i+1)+'  '+name,()=>start(i,true));b.append(document.createElement('span'))});
+function hud(){
+ const n=medals.size;
+ el('rank').textContent=['Iniciante','Explorador','Especialista','Mestre'][n];
+ el('xp').textContent=n*100+' / 300 XP';el('bar').value=n*100;
+ [...el('list').children].forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===current));b.lastChild.textContent=medals.has(i)?'✓ 100 XP':'+100 XP'});
+ el('loot').textContent=n===3?'Todas as medalhas! Tema Neon liberado.':'Complete as três missões para liberar o tema Neon.';
+ el('badges').textContent=[...medals].map(i=>'◆ '+badges[i]).join('  ·  ');el('theme').hidden=n!==3;el('theme').textContent=neon?'Voltar às cores originais':'Usar tema Neon';
+ document.documentElement.toggleAttribute('data-neon',neon);
+}
+function finish(){
+ const repeat=medals.has(current);medals.add(current);save();hud();
+ log.textContent=(repeat?'Repetição concluída · ':'+100 XP · Medalha: ')+badges[current]+(medals.size===3?' · Tema Neon liberado!':'');
+ [...board.children].forEach(b=>b.disabled=true);
+ el('next').hidden=medals.size===3;
+ (medals.size===3?el('theme'):el('next')).focus({preventScroll:true});
+}
+function start(i,move=false){
+ clearTimeout(timer);current=i;hud();board.replaceChildren();board.dataset.kind=i;log.textContent='';el('next').hidden=true;
+ el('name').textContent=names[i];const task=el('task');
+ if(i===0){
+ task.textContent='Vire duas cartas por vez e encontre os três pares de tecnologias.';
+ let first=null,pairs=0,locked=false;
+ shuffle(['JS','CSS','SQL','JS','CSS','SQL']).forEach((value,j)=>{
+ const b=button(board,'?',()=>{
+ if(locked||b===first||b.disabled)return;
+ b.className='lit';b.textContent=value;b.setAttribute('aria-label','Carta '+(j+1)+' '+value);
+ if(!first){first=b;return}
+ const a=first;first=null;
+ if(a.textContent===value){a.disabled=b.disabled=true;log.textContent=++pairs+' de 3 pares';if(pairs===3)finish()}
+ else{locked=true;log.textContent='Cartas diferentes. Tente outro par.';timer=setTimeout(()=>{for(const card of [a,b]){card.textContent='?';card.className='';card.setAttribute('aria-label','Carta '+card.dataset.pos)}locked=false},950)}
+ });b.dataset.pos=j+1;b.setAttribute('aria-label','Carta '+(j+1))})
+ }else if(i===1){
+ const days=shuffle(weekData.flatMap((w,k)=>w.map(([rooms,price],d)=>({rooms,price,label:fullDays[d]+' · Semana '+(k+1)})))).slice(0,3);
+ let turn=0;
+ function round(){board.replaceChildren();const {rooms,price,label}=days[turn],total=rooms*price;
+ task.textContent='Rodada '+(turn+1)+'/3 · '+label+'. Foram vendidos '+rooms+' quartos a '+money(price)+' cada. Qual foi a receita do dia?';
+ shuffle([total,total-price,total+2*price]).forEach(v=>button(board,money(v),()=>{
+ if(v!==total){log.textContent='Multiplique os quartos vendidos pelo valor da diária. Tente de novo.';return}
+ if(++turn===3)finish();else{log.textContent='Acertou! '+rooms+' × '+price+' = '+money(total);round();board.firstChild.focus({preventScroll:true})}
+ }))}round()
+ }else{
+ task.textContent='Acenda os nove pontos da rede. Cada toque inverte o ponto e seus vizinhos na horizontal e na vertical. Toque de novo para desfazer.';
+ const lights=Array(9).fill(true);
+ function flip(k){lights.forEach((v,j)=>{if(Math.abs(j%3-k%3)+Math.abs(Math.floor(j/3)-Math.floor(k/3))<=1)lights[j]=!v})}
+ function draw(){[...board.children].forEach((b,j)=>{b.textContent=lights[j]?'●':'○';b.className=lights[j]?'lit':'';b.setAttribute('aria-label','Ponto '+(j+1)+(lights[j]?' aceso':' apagado'))});log.textContent=lights.filter(Boolean).length+' de 9 pontos acesos'}
+ lights.forEach((_,j)=>button(board,'',()=>{flip(j);draw();if(lights.every(Boolean))finish()}));
+ [0,4,8].forEach(flip);draw()
+ }
+ if(move){el('name').scrollIntoView({block:'start'});board.firstChild.focus({preventScroll:true})}
+}
+el('reset').onclick=()=>start(current);el('next').onclick=()=>start(names.findIndex((_,i)=>!medals.has(i)),true);
+el('theme').onclick=()=>{neon=!neon;save();hud()};
+start(Math.max(0,names.findIndex((_,i)=>!medals.has(i))));
+})();
 const photo=document.querySelector('.portrait-frame img');photo.addEventListener('error',()=>{photo.hidden=true});if(photo.complete&&photo.naturalWidth===0)photo.hidden=true;
 })();
 </script>
