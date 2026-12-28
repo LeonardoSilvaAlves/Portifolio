@@ -132,6 +132,7 @@
     ids.add(i);
     save("ls-medals", [...ids]);
     paint();
+    window.dispatchEvent(new Event("xp-updated"));
     if (silent) return;
     const out = $("#award");
     (ui.open ? ui : document.body).append(out);
@@ -170,6 +171,7 @@
     surface.replaceChildren();
     $("#stitle").textContent = titles[key];
     ui.className = key === "desk" ? "desktop" : "";
+    ui.classList.toggle("wide", extras.includes(key));
     ui.setAttribute("aria-labelledby", "stitle");
     if (!ui.open) ui.showModal();
     ui.scrollTop = 0;
@@ -1273,6 +1275,7 @@
       "settings",
       "daily",
       "boss",
+      ...extras,
     ].forEach((k, i) => {
       const b = btn(icons, titles[k], () => windowApp(k));
       b.dataset.idx = String(i + 1).padStart(2, "0");
@@ -1358,7 +1361,27 @@
   observer.observe(git);
 
   // Share only known tool names. No private state or input is included in URLs.
+  const extras = window.buildSix({
+    apps,
+    titles,
+    open,
+    node,
+    btn,
+    L,
+    en,
+    save,
+    read,
+    projects,
+    ids,
+    tier,
+    xp,
+    currency,
+    $,
+    all,
+    ui,
+  });
   const shareable = [
+    ...extras,
     "profile",
     "ask",
     "desk",

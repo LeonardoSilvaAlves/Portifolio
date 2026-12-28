@@ -1,0 +1,38 @@
+{
+  "name": "Leonardo Silva Alves · LEONARDO.SYS",
+  "short_name": "Leo.SYS",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "background_color": "#0a0c1c",
+  "theme_color": "#0a0c1c",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Hotel Manager",
+      "url": "./?app=hotel"
+    },
+    {
+      "name": "Leonardo OS",
+      "url": "./?app=desk"
+    },
+    {
+      "name": "Perfil",
+      "url": "./?app=profile"
+    }
+  ]
+}

@@ -2144,21 +2144,21 @@ html[data-neon][data-theme="light"] {
   font-family: Inter;
   font-weight: 100 800;
   font-display: swap;
-  src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@6.0.1/files/inter-latin-wght-normal.woff2)
+  src: url(../fonts/inter.woff2)
     format("woff2");
 }
 @font-face {
   font-family: Space;
   font-weight: 300 700;
   font-display: swap;
-  src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@6.0.1/files/space-grotesk-latin-wght-normal.woff2)
+  src: url(../fonts/space-grotesk.woff2)
     format("woff2");
 }
 @font-face {
   font-family: Jet;
   font-weight: 100 800;
   font-display: swap;
-  src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@6.0.1/files/jetbrains-mono-latin-wght-normal.woff2)
+  src: url(../fonts/jetbrains-mono.woff2)
     format("woff2");
 }
 @media screen {

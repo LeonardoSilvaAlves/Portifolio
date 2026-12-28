@@ -53,7 +53,7 @@ lab(8);solve(['AM5','DDR5','SSD']);close()
 click('#passport button:last-child');solve(['0.9','SUM','i < arr','map']);close();xp()
 for cmd in ['2022','leonardo.sys']:
  t.fill('#terminal-input',cmd);t.press('#terminal-input','Enter')
-click('.hero a[href="#arcade"]')
+click('.dock a[href="#arcade"]')
 t.set_viewport_size(dict(width=390,height=820))
 cards=t.locator('#arc-board button')
 for i in [0,3,1,4,2,5]:cards.nth(i).click()

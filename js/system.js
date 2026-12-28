@@ -17,7 +17,7 @@
   }
   try {
     applyTheme(
-      localStorage.getItem("leo-portfolio-theme") === "light"
+      (new URL(location.href).searchParams.get('theme') || localStorage.getItem("leo-portfolio-theme")) === "light"
         ? "light"
         : "dark",
     );
@@ -908,89 +908,7 @@
       attributeFilter: ["data-theme", "data-neon"],
     });
     const reduce = matchMedia("(prefers-reduced-motion: reduce)"),
-      fine = matchMedia("(pointer:fine)"),
-      hero = by("inicio"),
-      canvas = by("mesh"),
-      ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    let w,
-      h,
-      points = [],
-      pointer = null,
-      frame = 0,
-      visible = false,
-      prev = 0;
-    function resize() {
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      const d = Math.min(2, devicePixelRatio);
-      canvas.width = w * d;
-      canvas.height = h * d;
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-      points = Array.from({ length: w < 750 ? 23 : 56 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        a: Math.random() * 6.28,
-      }));
-    }
-    function animate(t) {
-      frame = requestAnimationFrame(animate);
-      if (t - prev < 33) return;
-      prev = t;
-      ctx.clearRect(0, 0, w, h);
-      const color = getComputedStyle(root).getPropertyValue("--accent").trim();
-      ctx.strokeStyle = ctx.fillStyle = color;
-      const nodes = points.map((p) => [
-        p.x + Math.sin(t * 0.00034 + p.a) * 22,
-        p.y + Math.cos(t * 0.00025 + p.a) * 19,
-      ]);
-      if (pointer) {
-        nodes.push(pointer);
-        const g = ctx.createRadialGradient(...pointer, 0, ...pointer, 220);
-        g.addColorStop(0, color);
-        g.addColorStop(1, "transparent");
-        ctx.fillStyle = g;
-        ctx.globalAlpha = 0.14;
-        ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = color;
-      }
-      nodes.forEach(([x, y], i) => {
-        ctx.globalAlpha = 0.65;
-        ctx.fillRect(x, y, 2, 2);
-        for (let j = 0; j < i; j++) {
-          const [a, b] = nodes[j],
-            distance = Math.hypot(x - a, y - b),
-            range = nodes[i] === pointer ? 190 : 132;
-          if (distance < range) {
-            ctx.globalAlpha = (1 - distance / range) * 0.52;
-            ctx.beginPath();
-            ctx.moveTo(x, y);
-            ctx.lineTo(a, b);
-            ctx.stroke();
-          }
-        }
-      });
-    }
-    function run() {
-      cancelAnimationFrame(frame);
-      if (visible && !reduce.matches && !document.hidden)
-        frame = requestAnimationFrame(animate);
-      else ctx.clearRect(0, 0, w, h);
-    }
-    new ResizeObserver(resize).observe(hero);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      run();
-    }).observe(hero);
-    reduce.addEventListener("change", run);
-    document.addEventListener("visibilitychange", run);
-    hero.onpointermove = (e) => {
-      if (fine.matches) {
-        const r = hero.getBoundingClientRect();
-        pointer = [e.clientX - r.left, e.clientY - r.top];
-      }
-    };
-    hero.onpointerleave = () => (pointer = null);
+      fine = matchMedia("(pointer:fine)");
     document
       .querySelectorAll(".skill-card,.project-card,.button")
       .forEach((card) => {

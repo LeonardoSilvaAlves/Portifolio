@@ -8,6 +8,23 @@ Sou Leonardo da Silva Alves, estudante de Ciência da Computação no UNASP, em 
 
 [Perfil em 30 segundos](https://leonardosilvaalves.github.io/Portifolio/?app=profile) · [English](en.html) · [Currículo](Leonardo-CV.pdf) · [Résumé](Leonardo-CV-EN.pdf)
 
+## V6 · Avenida Paulista em pixel art
+
+[Dia](https://leonardosilvaalves.github.io/Portifolio/?theme=light) · [Noite](https://leonardosilvaalves.github.io/Portifolio/?theme=dark)
+
+- [Hotel Manager · 30 dias de gestão](https://leonardosilvaalves.github.io/Portifolio/?app=hotel)
+- [Cyber Arena · desafios de programação](https://leonardosilvaalves.github.io/Portifolio/?app=arena)
+- [Montagem de PC em 3D](https://leonardosilvaalves.github.io/Portifolio/?app=builder)
+- [Conexões de rede](https://leonardosilvaalves.github.io/Portifolio/?app=wires)
+- [Editor HTML, CSS e JavaScript](https://leonardosilvaalves.github.io/Portifolio/?app=code)
+- [Mapa de projetos](https://leonardosilvaalves.github.io/Portifolio/?app=universe)
+- [Simulador de entrevista](https://leonardosilvaalves.github.io/Portifolio/?app=interview)
+- [Museu de versões](https://leonardosilvaalves.github.io/Portifolio/?app=museum)
+- [Byte e suas quatro formas](https://leonardosilvaalves.github.io/Portifolio/?app=pet)
+- [Instalação e acesso offline](https://leonardosilvaalves.github.io/Portifolio/?app=install)
+
+O progresso fica no navegador. Depois do primeiro carregamento e da preparação do cache, as ferramentas locais funcionam offline. A atividade do GitHub e a primeira consulta SQL precisam de internet.
+
 ## Leonardo OS e Arcade
 
 O [desktop virtual](https://leonardosilvaalves.github.io/Portifolio/?app=desk) reúne projetos, terminal, painel, inventário, notificações e preferências. No celular, cada janela ocupa a área de trabalho. O Ask Leo reconhece assuntos e mostra respostas preparadas localmente.
@@ -40,7 +57,7 @@ Use os filtros do portfólio para selecionar uma categoria e abra cada projeto p
 
 Na raiz do repositório, execute `python -m http.server 8000 --bind 127.0.0.1` e acesse [localhost:8000](http://127.0.0.1:8000). Use HTTP para habilitar o worker de SQL. O site não exige compilação.
 
-As fontes e o SQLite são distribuídos pelo jsDelivr. O SQLite só é solicitado durante uma consulta. A seção de atividade consulta a API pública do GitHub, filtra os projetos apresentados aqui e guarda os resultados por 30 minutos. Se a API falhar, os links manuais continuam disponíveis. Não inclua tokens no cliente.
+As fontes estão em `fonts/`. O SQLite vem do jsDelivr. O SQLite só é solicitado durante uma consulta. A seção de atividade consulta a API pública do GitHub, filtra os projetos apresentados aqui e guarda os resultados por 30 minutos. Se a API falhar, os links manuais continuam disponíveis. Não inclua tokens no cliente.
 
 ## Manutenção
 
@@ -64,5 +81,7 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/journey.py
 python tests/journey.py en
+python tests/v6.py
+python tests/v6.py en
 ```
 
